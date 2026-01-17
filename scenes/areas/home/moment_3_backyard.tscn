@@ -1,0 +1,215 @@
+[gd_scene load_steps=5 format=3 uid="uid://moment_3_backyard"]
+
+[ext_resource type="Script" path="res://scripts/areas/moment_base.gd" id="1_moment"]
+[ext_resource type="PackedScene" uid="uid://player" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="3_interact"]
+[ext_resource type="PackedScene" uid="uid://dialogue_overlay" path="res://scenes/ui/dialogue_overlay.tscn" id="4_dialogue"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(3200, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_garden"]
+size = Vector2(160, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fence"]
+size = Vector2(300, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tree"]
+size = Vector2(160, 300)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_boundary"]
+size = Vector2(40, 1080)
+
+[node name="Moment3Backyard" type="Node2D"]
+script = ExtResource("1_moment")
+moment_name = "Backyard Discovery"
+scene_width = 3200.0
+camera_right_limit = 3200.0
+
+[node name="Sky" type="ColorRect" parent="."]
+offset_right = 3200.0
+offset_bottom = 600.0
+color = Color(0.529, 0.671, 0.8, 1)
+
+[node name="Background" type="ColorRect" parent="."]
+offset_top = 600.0
+offset_right = 3200.0
+offset_bottom = 1080.0
+color = Color(0.365, 0.533, 0.341, 1)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(1600, 850)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="GroundVisual" type="ColorRect" parent="Ground"]
+offset_left = -1600.0
+offset_top = -50.0
+offset_right = 1600.0
+offset_bottom = 280.0
+color = Color(0.314, 0.467, 0.286, 1)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(200, 800)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(0, -200)
+limit_left = 0
+limit_right = 3200
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Garden" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(700, 780)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_interact")
+memory_id = "home_3_garden"
+memory_text = "Life was so simple and fascinating. Every bug was a discovery."
+
+[node name="Sprite2D" type="ColorRect" parent="Interactables/Garden"]
+offset_left = -80.0
+offset_top = -20.0
+offset_right = 80.0
+offset_bottom = 20.0
+color = Color(0.42, 0.325, 0.2, 1)
+
+[node name="Plants" type="Node2D" parent="Interactables/Garden"]
+
+[node name="Plant1" type="ColorRect" parent="Interactables/Garden/Plants"]
+offset_left = -60.0
+offset_top = -40.0
+offset_right = -40.0
+offset_bottom = -15.0
+color = Color(0.263, 0.522, 0.22, 1)
+
+[node name="Plant2" type="ColorRect" parent="Interactables/Garden/Plants"]
+offset_left = -10.0
+offset_top = -50.0
+offset_right = 10.0
+offset_bottom = -15.0
+color = Color(0.208, 0.451, 0.169, 1)
+
+[node name="Plant3" type="ColorRect" parent="Interactables/Garden/Plants"]
+offset_left = 40.0
+offset_top = -35.0
+offset_right = 60.0
+offset_bottom = -15.0
+color = Color(0.294, 0.557, 0.251, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Garden"]
+shape = SubResource("RectangleShape2D_garden")
+
+[node name="PromptLabel" type="Label" parent="Interactables/Garden"]
+offset_left = -50.0
+offset_top = -70.0
+offset_right = 50.0
+offset_bottom = -50.0
+text = "[E] Examine"
+horizontal_alignment = 1
+
+[node name="Fence" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(1800, 700)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_interact")
+memory_id = "home_3_fence"
+memory_text = "The edge of my known world. What wonders lay beyond?"
+
+[node name="Sprite2D" type="ColorRect" parent="Interactables/Fence"]
+offset_left = -150.0
+offset_top = -100.0
+offset_right = 150.0
+offset_bottom = 100.0
+color = Color(0.557, 0.439, 0.318, 1)
+
+[node name="FencePost1" type="ColorRect" parent="Interactables/Fence"]
+offset_left = -140.0
+offset_top = -110.0
+offset_right = -120.0
+offset_bottom = 100.0
+color = Color(0.502, 0.388, 0.278, 1)
+
+[node name="FencePost2" type="ColorRect" parent="Interactables/Fence"]
+offset_left = -10.0
+offset_top = -110.0
+offset_right = 10.0
+offset_bottom = 100.0
+color = Color(0.502, 0.388, 0.278, 1)
+
+[node name="FencePost3" type="ColorRect" parent="Interactables/Fence"]
+offset_left = 120.0
+offset_top = -110.0
+offset_right = 140.0
+offset_bottom = 100.0
+color = Color(0.502, 0.388, 0.278, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Fence"]
+shape = SubResource("RectangleShape2D_fence")
+
+[node name="PromptLabel" type="Label" parent="Interactables/Fence"]
+offset_left = -50.0
+offset_top = -130.0
+offset_right = 50.0
+offset_bottom = -110.0
+text = "[E] Approach"
+horizontal_alignment = 1
+
+[node name="Treehouse" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(2700, 550)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_interact")
+memory_id = "home_3_treehouse"
+memory_text = "One day I'd be brave enough to climb all the way up."
+
+[node name="Trunk" type="ColorRect" parent="Interactables/Treehouse"]
+offset_left = -30.0
+offset_top = -50.0
+offset_right = 30.0
+offset_bottom = 250.0
+color = Color(0.42, 0.31, 0.196, 1)
+
+[node name="Canopy" type="ColorRect" parent="Interactables/Treehouse"]
+offset_left = -150.0
+offset_top = -200.0
+offset_right = 150.0
+offset_bottom = 0.0
+color = Color(0.208, 0.475, 0.176, 1)
+
+[node name="Platform" type="ColorRect" parent="Interactables/Treehouse"]
+offset_left = -80.0
+offset_top = -70.0
+offset_right = 80.0
+offset_bottom = -40.0
+color = Color(0.502, 0.388, 0.278, 1)
+
+[node name="Ladder" type="ColorRect" parent="Interactables/Treehouse"]
+offset_left = 20.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 250.0
+color = Color(0.557, 0.42, 0.294, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Treehouse"]
+position = Vector2(0, 50)
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="PromptLabel" type="Label" parent="Interactables/Treehouse"]
+offset_left = -50.0
+offset_top = -230.0
+offset_right = 50.0
+offset_bottom = -210.0
+text = "[E] Examine"
+horizontal_alignment = 1
+
+[node name="RightBoundary" type="Area2D" parent="."]
+position = Vector2(3160, 540)
+collision_layer = 4
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightBoundary"]
+shape = SubResource("RectangleShape2D_boundary")
+
+[node name="DialogueOverlay" parent="." instance=ExtResource("4_dialogue")]

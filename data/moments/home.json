@@ -1,0 +1,229 @@
+{
+  "_schema": {
+    "_version": "1.0",
+    "_description": "Content Authoring Contract for Moment Data Files",
+    "_fields": {
+      "id": "string, unique across all areas, snake_case",
+      "display_name": "string, human-readable area name",
+      "ages": "string, age range display (e.g., '0-18')",
+      "theme": "string, 1-sentence emotional theme",
+      "total_memories": "int, count of all interactables in area",
+      "max_kept": "int, 1-5, memories player keeps in Overcome",
+      "overcome_scene": "string, res:// path to Overcome .tscn file",
+      "moments[].id": "string, unique within area, snake_case",
+      "moments[].name": "string, display name for moment",
+      "moments[].scene_width": "int, 320 (base viewport width)",
+      "moments[].scroll_width": "int, 320-960, total scrollable width",
+      "moments[].ground_y": "int, 100-160, player ground level",
+      "moments[].player_start_x": "int, 20-100, spawn position",
+      "moments[].emotional_function": "string: setup | rupture | resolution",
+      "moments[].interactables[].id": "string, globally unique, area_moment_name format",
+      "moments[].interactables[].type": "string: examine | approach",
+      "moments[].interactables[].stat_deltas": "object, keys must be: health|money|focus|curiosity|relationships|reputation",
+      "moments[].interactables[].stat_deltas.*": "int, -20 to +20"
+    },
+    "_valid_stats": ["health", "money", "focus", "curiosity", "relationships", "reputation"],
+    "_valid_emotional_functions": ["setup", "rupture", "resolution"],
+    "_valid_interactable_types": ["examine", "approach"]
+  },
+
+  "id": "home",
+  "display_name": "Home",
+  "ages": "0-18",
+  "theme": "The safety we must eventually leave behind",
+  "total_memories": 9,
+  "max_kept": 3,
+  "overcome_scene": "res://scenes/areas/home/overcome_letting_go.tscn",
+
+  "moments": [
+    {
+      "id": "morning_light",
+      "name": "Morning Light",
+      "emotional_function": "setup",
+      "scene_width": 320,
+      "scroll_width": 480,
+      "ground_y": 140,
+      "player_start_x": 40,
+      "emotional_tone": "Safety, warmth, the world before it got complicated",
+      "palette": {
+        "dominant": "#D4A574",
+        "accent": "#87ABCC",
+        "mood": "Safe, drowsy"
+      },
+      "interactables": [
+        {
+          "id": "home_1_bed",
+          "type": "examine",
+          "name": "Bed",
+          "x": 100,
+          "y": 130,
+          "width": 48,
+          "height": 24,
+          "color": "#8E7760",
+          "text": "The blanket still smells like childhood.",
+          "stat_deltas": { "health": 5 }
+        },
+        {
+          "id": "home_1_window",
+          "type": "examine",
+          "name": "Window",
+          "x": 200,
+          "y": 80,
+          "width": 32,
+          "height": 48,
+          "color": "#F2E6C8",
+          "text": "The light made everything possible.",
+          "stat_deltas": { "curiosity": 5 },
+          "trigger_effect": "particles_light"
+        },
+        {
+          "id": "home_1_toybox",
+          "type": "examine",
+          "name": "Toy Box",
+          "x": 300,
+          "y": 135,
+          "width": 32,
+          "height": 20,
+          "color": "#B37D54",
+          "text": "I believed these would be mine forever.",
+          "iconic": true,
+          "stat_deltas": { "curiosity": 10 }
+        }
+      ],
+      "ambient": {
+        "particles": "dust_motes",
+        "particle_count": 20
+      }
+    },
+    {
+      "id": "kitchen_warmth",
+      "name": "Kitchen Warmth",
+      "emotional_function": "rupture",
+      "scene_width": 320,
+      "scroll_width": 560,
+      "ground_y": 140,
+      "player_start_x": 40,
+      "emotional_tone": "Love present but already slipping away",
+      "palette": {
+        "dominant": "#DAA520",
+        "accent": "#E88D4B",
+        "mood": "Bittersweet"
+      },
+      "interactables": [
+        {
+          "id": "home_2_table",
+          "type": "examine",
+          "name": "Table",
+          "x": 150,
+          "y": 125,
+          "width": 64,
+          "height": 32,
+          "color": "#806250",
+          "text": "We sat here every morning. I didn't know it was ending.",
+          "stat_deltas": { "relationships": 5 }
+        },
+        {
+          "id": "home_2_parent",
+          "type": "approach",
+          "name": "Parent",
+          "x": 280,
+          "y": 100,
+          "width": 20,
+          "height": 64,
+          "color": "#9B8AA6",
+          "text": "They were already worried about things I couldn't see.",
+          "iconic": true,
+          "stat_deltas": { "relationships": 10 },
+          "trigger_effect": "warmth_glow"
+        },
+        {
+          "id": "home_2_drawings",
+          "type": "examine",
+          "name": "Fridge Drawings",
+          "x": 400,
+          "y": 90,
+          "width": 40,
+          "height": 80,
+          "color": "#C0C0C0",
+          "text": "They kept every one. I threw most of them away later.",
+          "stat_deltas": { "reputation": 5 }
+        }
+      ],
+      "ambient": {
+        "particles": "steam",
+        "particle_count": 10
+      }
+    },
+    {
+      "id": "backyard_discovery",
+      "name": "Backyard Discovery",
+      "emotional_function": "resolution",
+      "scene_width": 320,
+      "scroll_width": 640,
+      "ground_y": 140,
+      "player_start_x": 40,
+      "emotional_tone": "Ready to leave, afraid to leave",
+      "palette": {
+        "dominant": "#5D8857",
+        "accent": "#87ABCC",
+        "mood": "Wistful"
+      },
+      "interactables": [
+        {
+          "id": "home_3_garden",
+          "type": "examine",
+          "name": "Garden",
+          "x": 140,
+          "y": 135,
+          "width": 64,
+          "height": 16,
+          "color": "#6B5233",
+          "text": "Mom planted these the year I was born. They're still here.",
+          "stat_deltas": { "relationships": 5 }
+        },
+        {
+          "id": "home_3_fence",
+          "type": "approach",
+          "name": "Fence",
+          "x": 350,
+          "y": 110,
+          "width": 100,
+          "height": 60,
+          "color": "#8E7050",
+          "text": "The edge of everything I knew. The beginning of everything else.",
+          "iconic": true,
+          "stat_deltas": { "curiosity": 10, "focus": 5 }
+        },
+        {
+          "id": "home_3_treehouse",
+          "type": "examine",
+          "name": "Treehouse",
+          "x": 520,
+          "y": 70,
+          "width": 80,
+          "height": 100,
+          "color": "#6B4F2E",
+          "text": "I finally climbed it the summer before I left.",
+          "stat_deltas": { "focus": 5 }
+        }
+      ],
+      "ambient": {
+        "particles": "leaves",
+        "particle_count": 15
+      }
+    }
+  ],
+
+  "overcome": {
+    "id": "letting_go",
+    "name": "Letting Go",
+    "metaphor": "Releasing childhood to move forward",
+    "max_keep": 3,
+    "instruction": "Choose three memories to carry with you.",
+    "palette": {
+      "background": "#14121A",
+      "selected": "#FFFFB3",
+      "faded": "#4A4A5A"
+    }
+  }
+}

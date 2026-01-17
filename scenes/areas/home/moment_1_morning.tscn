@@ -1,0 +1,145 @@
+[gd_scene load_steps=5 format=3 uid="uid://moment_1_morning"]
+
+[ext_resource type="Script" path="res://scripts/areas/moment_base.gd" id="1_moment"]
+[ext_resource type="PackedScene" uid="uid://player" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="3_interact"]
+[ext_resource type="PackedScene" uid="uid://dialogue_overlay" path="res://scenes/ui/dialogue_overlay.tscn" id="4_dialogue"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(1920, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bed"]
+size = Vector2(120, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_window"]
+size = Vector2(100, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_toybox"]
+size = Vector2(80, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_boundary"]
+size = Vector2(40, 1080)
+
+[node name="Moment1Morning" type="Node2D"]
+script = ExtResource("1_moment")
+moment_name = "Morning Light"
+scene_width = 1920.0
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.294, 0.267, 0.22, 1)
+
+[node name="GradientOverlay" type="ColorRect" parent="."]
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.95, 0.85, 0.6, 0.2)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(960, 850)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="GroundVisual" type="ColorRect" parent="Ground"]
+offset_left = -960.0
+offset_top = -50.0
+offset_right = 960.0
+offset_bottom = 280.0
+color = Color(0.263, 0.22, 0.173, 1)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(200, 800)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(0, -200)
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Bed" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(500, 750)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_interact")
+memory_id = "home_1_bed"
+memory_text = "Everything felt so big back then."
+
+[node name="Sprite2D" type="ColorRect" parent="Interactables/Bed"]
+offset_left = -60.0
+offset_top = -30.0
+offset_right = 60.0
+offset_bottom = 30.0
+color = Color(0.557, 0.467, 0.376, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Bed"]
+shape = SubResource("RectangleShape2D_bed")
+
+[node name="PromptLabel" type="Label" parent="Interactables/Bed"]
+offset_left = -50.0
+offset_top = -60.0
+offset_right = 50.0
+offset_bottom = -40.0
+text = "[E] Examine"
+horizontal_alignment = 1
+
+[node name="Window" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(900, 500)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_interact")
+memory_id = "home_1_window"
+memory_text = "The morning light made everything feel magical."
+
+[node name="Sprite2D" type="ColorRect" parent="Interactables/Window"]
+offset_left = -50.0
+offset_top = -80.0
+offset_right = 50.0
+offset_bottom = 80.0
+color = Color(0.95, 0.9, 0.7, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Window"]
+shape = SubResource("RectangleShape2D_window")
+
+[node name="PromptLabel" type="Label" parent="Interactables/Window"]
+offset_left = -50.0
+offset_top = -110.0
+offset_right = 50.0
+offset_bottom = -90.0
+text = "[E] Examine"
+horizontal_alignment = 1
+
+[node name="ToyBox" type="Area2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(1400, 770)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_interact")
+memory_id = "home_1_toybox"
+memory_text = "My first treasures. Each one held a universe of stories."
+
+[node name="Sprite2D" type="ColorRect" parent="Interactables/ToyBox"]
+offset_left = -40.0
+offset_top = -25.0
+offset_right = 40.0
+offset_bottom = 25.0
+color = Color(0.702, 0.494, 0.329, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/ToyBox"]
+shape = SubResource("RectangleShape2D_toybox")
+
+[node name="PromptLabel" type="Label" parent="Interactables/ToyBox"]
+offset_left = -50.0
+offset_top = -55.0
+offset_right = 50.0
+offset_bottom = -35.0
+text = "[E] Examine"
+horizontal_alignment = 1
+
+[node name="RightBoundary" type="Area2D" parent="."]
+position = Vector2(1880, 540)
+collision_layer = 4
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightBoundary"]
+shape = SubResource("RectangleShape2D_boundary")
+
+[node name="DialogueOverlay" parent="." instance=ExtResource("4_dialogue")]

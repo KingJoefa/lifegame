@@ -1,0 +1,79 @@
+[gd_scene load_steps=2 format=3 uid="uid://overcome_letting_go"]
+
+[ext_resource type="Script" path="res://scripts/areas/overcome_base.gd" id="1_overcome"]
+
+[node name="OvercomeLettingGo" type="Node2D"]
+script = ExtResource("1_overcome")
+max_selections = 3
+area_name = "home"
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.08, 0.07, 0.1, 1)
+
+[node name="VoidParticles" type="CPUParticles2D" parent="."]
+position = Vector2(960, 540)
+amount = 50
+lifetime = 4.0
+speed_scale = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(960, 540)
+direction = Vector2(0, -1)
+spread = 30.0
+gravity = Vector2(0, -10)
+initial_velocity_min = 10.0
+initial_velocity_max = 30.0
+scale_amount_min = 2.0
+scale_amount_max = 6.0
+color = Color(0.6, 0.55, 0.8, 0.3)
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="TitleLabel" type="Label" parent="UI"]
+offset_left = 660.0
+offset_top = 80.0
+offset_right = 1260.0
+offset_bottom = 130.0
+theme_override_font_sizes/font_size = 40
+text = "Letting Go"
+horizontal_alignment = 1
+
+[node name="InstructionLabel" type="Label" parent="UI"]
+offset_left = 560.0
+offset_top = 140.0
+offset_right = 1360.0
+offset_bottom = 180.0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+text = "Choose 3 memories to keep with you."
+horizontal_alignment = 1
+
+[node name="MemoryContainer" type="HBoxContainer" parent="UI"]
+offset_left = 160.0
+offset_top = 250.0
+offset_right = 1760.0
+offset_bottom = 700.0
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="CounterLabel" type="Label" parent="UI"]
+offset_left = 860.0
+offset_top = 750.0
+offset_right = 1060.0
+offset_bottom = 790.0
+theme_override_font_sizes/font_size = 24
+text = "0 / 3 selected"
+horizontal_alignment = 1
+
+[node name="ConfirmButton" type="Button" parent="UI"]
+offset_left = 810.0
+offset_top = 850.0
+offset_right = 1110.0
+offset_bottom = 910.0
+theme_override_font_sizes/font_size = 24
+disabled = true
+text = "Keep These Memories"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
