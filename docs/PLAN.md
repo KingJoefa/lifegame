@@ -22,7 +22,7 @@ The numbers in the gates are starting targets, not measurements.
 3. Check the dioramas load at the right scale and direction, with working materials. Missing ones fall back to greybox.
 4. Play the chapter through on keyboard, controller and mouse.
 5. Commit the scene, `.meta` files and package lock from that machine.
-6. Add a repeatable screenshot check: one command in the Editor captures all five sets, each at a fixed camera position and a fixed state, into `docs/review/unity/`. Re-run it after any visual change and compare before and after. It shows what Unity draws, which the Blender renders don't, and lets cloud sessions review it.
+6. Add a repeatable screenshot check: one command in the Editor captures all five sets, each at a fixed camera position and a fixed state, into `docs/review/proof/13/`. Re-run it after any visual change, save that job's before and after under its own number, and give the pair to `critic`. It shows what Unity draws, which the Blender renders don't, and lets cloud sessions review it.
 7. Make a web build and record its size, load time and frame rate.
 
 ## Stop rules
