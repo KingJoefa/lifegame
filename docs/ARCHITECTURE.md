@@ -73,7 +73,11 @@ $U -batchmode -quit -projectPath UnityProject -executeMethod LifeGame.Editor.Pro
 $U -batchmode -quit -projectPath UnityProject -executeMethod LifeGame.Editor.ProjectSetup.BuildWeb -logFile -
 ```
 
-The first command must run alone, because switching on the Input System needs an editor restart; builds refuse to run until it is on. If it logs that it could not switch it on, follow the instruction in the log. Commit `Generated/`, `ProjectSettings/`, `packages-lock.json` and every `.meta` file it creates.
+The first command must run alone, because switching on the Input System needs an editor restart; builds refuse to run until it is on. If it logs that it could not switch it on, follow the instruction in the log.
+
+Running it again, or building, keeps an existing `Home.unity` and only refreshes its model references. The menu item asks before replacing it. URP and player settings are written once, when the pipeline asset is first made, so later tuning survives. Builds stop if an open scene has unsaved changes.
+
+Commit `Generated/`, `ProjectSettings/`, `packages-lock.json` and every `.meta` file it creates.
 
 ## Not built yet
 

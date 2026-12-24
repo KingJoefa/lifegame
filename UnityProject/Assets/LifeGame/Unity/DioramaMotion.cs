@@ -50,7 +50,7 @@ namespace LifeGame.Unity
                 From = new Pose(new Vector3(-1.7f, 0, 0), Vector3.zero, new Vector3(3.43f, 1, 1)) } },
             // Modelled open. It starts ajar, because toys stick out of the box.
             { "part_toybox_lid", new Motion { Memory = "home_toybox", To = Modelled,
-                From = new Pose(Vector3.zero, new Vector3(-45, 0, 0), One) } },
+                From = new Pose(Vector3.zero, new Vector3(-35, 0, 0), One) } },
             // Nose to the left: rolls back towards the past and curves to its own left.
             { "part_bus", new Motion { Memory = "home_toybox", From = Modelled, StartsAt = 0.4f,
                 To = new Pose(new Vector3(-1.1f, 0, -0.3f), new Vector3(0, -25, 0), One) } },

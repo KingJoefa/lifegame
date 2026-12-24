@@ -19,7 +19,7 @@ namespace UnityEditor
         public static void ImportAsset(string path, ImportAssetOptions options) { }
         public static void SaveAssets() { }
     }
-    public static class EditorUtility { public static void SetDirty(UnityEngine.Object target) { } }
+    public static class EditorUtility { public static void SetDirty(UnityEngine.Object target) { } public static bool DisplayDialog(string title, string message, string ok, string cancel) => false; }
     public class SerializedObject { public SerializedObject(UnityEngine.Object obj) { } public SerializedProperty FindProperty(string p) => null; public bool ApplyModifiedPropertiesWithoutUndo() => false; }
     public class SerializedProperty { public int intValue { get; set; } public bool boolValue { get; set; } }
     public sealed class PlayerSettings : UnityEngine.Object
@@ -28,7 +28,7 @@ namespace UnityEditor
         public static ColorSpace colorSpace { get; set; }
         public static class WebGL { public static bool decompressionFallback { get; set; } }
     }
-    public class EditorBuildSettingsScene { public EditorBuildSettingsScene(string path, bool enabled) { } }
+    public class EditorBuildSettingsScene { public EditorBuildSettingsScene(string path, bool enabled) { } public string path { get; set; } }
     public static class EditorBuildSettings { public static EditorBuildSettingsScene[] scenes { get; set; } }
     public enum BuildTarget { StandaloneOSX = 2, WebGL = 20 }
     public struct BuildPlayerOptions { public string[] scenes { get; set; } public string locationPathName { get; set; } public BuildTarget target { get; set; } }
@@ -45,8 +45,11 @@ namespace UnityEditor.SceneManagement
 {
     public enum NewSceneSetup { EmptyScene, DefaultGameObjects }
     public enum NewSceneMode { Single, Additive }
+    public enum OpenSceneMode { Single, Additive, AdditiveWithoutLoading }
     public static class EditorSceneManager
     {
+        public static bool SaveCurrentModifiedScenesIfUserWantsTo() => false;
+        public static UnityEngine.SceneManagement.Scene OpenScene(string scenePath, OpenSceneMode mode) => default;
         public static UnityEngine.SceneManagement.Scene NewScene(NewSceneSetup setup, NewSceneMode mode) => default;
         public static bool SaveScene(UnityEngine.SceneManagement.Scene scene, string dstScenePath) => false;
     }

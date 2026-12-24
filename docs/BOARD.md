@@ -8,7 +8,7 @@
 | 2 | Product and game spec, Home content | Game director | Write own files | Accepted at G0. Unity not opened |
 | 3 | C# rules, tests, Unity project files | Gameplay engineer | Write own files | Accepted at G0. Unity not opened |
 | 4 | Five dioramas, props, protagonist, art bible | Art director | Write own files | Accepted at G0. Unity not opened |
-| 5 | Independent check of 2-4 | QA lead | Read only | Done. 9 findings, all addressed; code fixes not re-checked by QA |
+| 5 | Independent check of 2-4 | QA lead | Read only | Done. Fixes re-checked, no blocker found; last three edits checked by the owner only |
 
 ## Backlog, in order
 
