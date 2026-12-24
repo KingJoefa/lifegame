@@ -1,0 +1,5 @@
+<linker>
+  <!-- Newtonsoft uses reflection internally; stripping it fails only at runtime in web builds. -->
+  <assembly fullname="Newtonsoft.Json" preserve="all" />
+  <assembly fullname="LifeGame.Core" preserve="all" />
+</linker>

@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "id": "home",
+  "displayName": "Home",
+  "ages": "0-18",
+  "theme": "What you take from a house, and what stays in it when you go.",
+  "maxKept": 3,
+  "nextChapterId": "",
+  "moments": [
+    {
+      "id": "morning_light",
+      "displayName": "Morning Light",
+      "function": "setup",
+      "lengthMetres": 12.0,
+      "playerStartX": 1.0,
+      "exitX": 11.0,
+      "memories": [
+        {
+          "id": "home_bed",
+          "verb": "hold",
+          "packX": 2.5,
+          "label": "Blanket",
+          "kind": "examine",
+          "x": 2.5,
+          "radius": 1.0,
+          "text": "Under here the whole house went orange, and nobody could find me.",
+          "keptEcho": "It's too short for this bed. I sleep with my feet out.",
+          "releasedEcho": "The heating clicks off at eleven. I put my coat over the covers.",
+          "effects": { "health": 5 }
+        },
+        {
+          "id": "home_window",
+          "verb": "draw",
+          "drawMetres": 1.4,
+          "packX": 3.8,
+          "label": "Curtain",
+          "kind": "examine",
+          "x": 5.5,
+          "radius": 1.0,
+          "text": "I could start the day myself. I just had to walk from one side to the other.",
+          "keptEcho": "It doesn't fit this window. The streetlight comes through it the old colour.",
+          "releasedEcho": "No curtain here. The streetlight is white and stays on all night.",
+          "effects": { "curiosity": 5 }
+        },
+        {
+          "id": "home_toybox",
+          "verb": "hold",
+          "packX": 5.1,
+          "label": "Tin Bus",
+          "kind": "examine",
+          "x": 8.5,
+          "radius": 1.0,
+          "text": "Three wheels. It always turned left, so I built the road that way.",
+          "keptEcho": "The floor here slopes. The bus finds the low corner before I do.",
+          "releasedEcho": "Something rolls across the floor upstairs. I listen until it stops.",
+          "effects": { "curiosity": 10 }
+        }
+      ]
+    },
+    {
+      "id": "kitchen_warmth",
+      "displayName": "Kitchen Warmth",
+      "function": "rupture",
+      "lengthMetres": 14.0,
+      "playerStartX": 1.0,
+      "exitX": 13.0,
+      "memories": [
+        {
+          "id": "home_table",
+          "verb": "hold",
+          "packX": 6.4,
+          "label": "Fourth Plate",
+          "kind": "examine",
+          "x": 4.0,
+          "radius": 1.0,
+          "text": "Four chairs. That was the year we started laying three plates.",
+          "keptEcho": "One plate for me. I put the other across from it, out of habit.",
+          "releasedEcho": "I eat standing at the counter. It takes four minutes.",
+          "effects": { "relationships": 5 }
+        },
+        {
+          "id": "home_parent",
+          "verb": "stay",
+          "packX": 7.7,
+          "label": "Tea Towel",
+          "kind": "approach",
+          "x": 7.5,
+          "radius": 1.0,
+          "text": "They washed, I dried. They said it was nothing, and passed me another cup.",
+          "keptEcho": "I dry the cup and hang it up straight away. Nobody asked me to.",
+          "releasedEcho": "The cup stays in the sink. In the morning I rinse it and use it again.",
+          "effects": { "relationships": 10 }
+        },
+        {
+          "id": "home_drawings",
+          "verb": "hold",
+          "packX": 9.0,
+          "label": "Drawing",
+          "kind": "examine",
+          "x": 11.0,
+          "radius": 1.0,
+          "text": "They kept every one. At the bottom, a house with the door too high to reach.",
+          "keptEcho": "I tape it inside the cupboard door, where I see it and visitors don't.",
+          "releasedEcho": "The wall has someone else's pin holes in it. I don't add any.",
+          "effects": { "reputation": 5 }
+        }
+      ]
+    },
+    {
+      "id": "backyard_discovery",
+      "displayName": "Backyard Discovery",
+      "function": "resolution",
+      "lengthMetres": 16.0,
+      "playerStartX": 1.0,
+      "exitX": 15.0,
+      "memories": [
+        {
+          "id": "home_garden",
+          "verb": "hold",
+          "packX": 10.3,
+          "label": "Bean Jar",
+          "kind": "examine",
+          "x": 4.0,
+          "radius": 1.0,
+          "text": "I watered them every day for a week. Then I forgot, and they grew anyway.",
+          "keptEcho": "One bean in a glass on the ledge. By Thursday it is leaning at the window.",
+          "releasedEcho": "There's a ledge here, the right width for a pot. I keep my keys on it.",
+          "effects": { "relationships": 5 }
+        },
+        {
+          "id": "home_fence",
+          "verb": "draw",
+          "drawMetres": 2.5,
+          "packX": 11.6,
+          "label": "Stick",
+          "kind": "examine",
+          "x": 9.0,
+          "radius": 1.0,
+          "text": "One stick, every picket, all the way along. Then the fence ran out.",
+          "keptEcho": "I run it along the radiator. Same tune, fewer notes.",
+          "releasedEcho": "The radiator knocks twice. I don't knock back.",
+          "effects": { "curiosity": 10, "focus": 5 }
+        },
+        {
+          "id": "home_treehouse",
+          "verb": "hold",
+          "packX": 12.9,
+          "label": "Ladder Rung",
+          "kind": "examine",
+          "x": 13.0,
+          "radius": 1.0,
+          "text": "I was seventeen before I climbed it. From the top you could see the road.",
+          "keptEcho": "It makes a short shelf. Two nail holes, already the right distance apart.",
+          "releasedEcho": "Four floors up. It takes me until Sunday to look down.",
+          "effects": { "focus": 5 }
+        }
+      ]
+    }
+  ],
+  "packing": { "id": "letting_go", "lengthMetres": 16.0, "playerStartX": 1.0, "doorX": 15.0 },
+  "epilogue": {
+    "id": "new_room",
+    "displayName": "The New Room",
+    "lengthMetres": 14.0,
+    "playerStartX": 1.0,
+    "stations": [
+      { "id": "counter", "x": 4.0, "memoryIds": ["home_table", "home_parent", "home_drawings"] },
+      { "id": "ledge", "x": 7.5, "memoryIds": ["home_garden", "home_fence", "home_treehouse"] },
+      { "id": "bed", "x": 11.0, "memoryIds": ["home_bed", "home_window", "home_toybox"] }
+    ]
+  },
+  "choice": {
+    "id": "letting_go",
+    "displayName": "Letting Go",
+    "instruction": "The box holds three. Hold to pack, hold again to put back. Leave by the door when you're ready."
+  }
+}
