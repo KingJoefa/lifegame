@@ -15,6 +15,7 @@
 | # | Job | Role | Runs | Needs |
 |---|---|---|---|---|
 | 6 | First open in Unity, greybox playable | Unity integrator | Mac | Ready |
+| 13 | Repeatable screenshot check of all five sets in Unity | Unity integrator, gameplay engineer | Mac | 6 |
 | 7 | Dioramas in the scene, lighting pass | Unity integrator, art director | Mac | 6 |
 | 8 | Keep/release consequence | Gameplay engineer | Cloud, then Mac | 6 |
 | 9 | Three key interactions | Game director, gameplay engineer | Both | 8 |
