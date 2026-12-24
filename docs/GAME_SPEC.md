@@ -1,6 +1,6 @@
 # Life Journey: game spec
 
-Status: proposed, replaces `GAME_DESIGN.md` v1.1 as the design source. Owner: Game Director.
+Status: accepted at G0, replaces `GAME_DESIGN.md` v1.1 as the design source. Owner: Game Director.
 Binding data rules: `contracts/CONTENT.md`. Why the game exists: `PRODUCT.md`. All durations are design estimates until the slice is timed with real players.
 
 ## 1. Core loop

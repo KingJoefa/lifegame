@@ -1,20 +1,20 @@
 # Board
 
-**Checkpoint 2026-12-24.** Phase P0, waiting for the creator at gate G0. Reported, verified and accepted are separate states; only the creator accepts.
+**Checkpoint 2026-12-24.** Gate G0 accepted by the creator. Phase P1, starting with job 6 on the Mac. Reported, verified and accepted are separate states; only the creator accepts.
 
 | # | Job | Role | Authority | State |
 |---|---|---|---|---|
-| 1 | Review the Godot version | Owner | Read only | Verified |
-| 2 | Product and game spec, Home content | Game director | Write own files | Verified in the cloud. Unity not opened |
-| 3 | C# rules, tests, Unity project files | Gameplay engineer | Write own files | Verified in the cloud. Unity not opened |
-| 4 | Five dioramas, props, protagonist, art bible | Art director | Write own files | Verified in the cloud. Unity not opened |
+| 1 | Review the Godot version | Owner | Read only | Accepted at G0 |
+| 2 | Product and game spec, Home content | Game director | Write own files | Accepted at G0. Unity not opened |
+| 3 | C# rules, tests, Unity project files | Gameplay engineer | Write own files | Accepted at G0. Unity not opened |
+| 4 | Five dioramas, props, protagonist, art bible | Art director | Write own files | Accepted at G0. Unity not opened |
 | 5 | Independent check of 2-4 | QA lead | Read only | Done. 9 findings, all addressed; code fixes not re-checked by QA |
 
 ## Backlog, in order
 
 | # | Job | Role | Runs | Needs |
 |---|---|---|---|---|
-| 6 | First open in Unity, greybox playable | Unity integrator | Mac | G0 |
+| 6 | First open in Unity, greybox playable | Unity integrator | Mac | Ready |
 | 7 | Dioramas in the scene, lighting pass | Unity integrator, art director | Mac | 6 |
 | 8 | Keep/release consequence | Gameplay engineer | Cloud, then Mac | 6 |
 | 9 | Three key interactions | Game director, gameplay engineer | Both | 8 |

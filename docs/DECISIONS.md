@@ -1,9 +1,10 @@
 # Decisions
 
-**Status: proposed** until the project's creator accepts them. Newest first.
+**Status: accepted** by the project's creator at gate G0, 2026-12-24. Newest first.
 
 | ID | Decision | Why | Undo |
 |---|---|---|---|
+| D06 | "One box, one place" is the central mechanic | It makes keeping or leaving a memory visible | Gate G2 tests it with five players |
 | D05 | Leave the Godot files in place until the Unity slice is accepted, then remove them in one commit | Nothing is lost and there's a reference to compare with | Git history |
 | D04 | Vertical slice is the Home chapter only | One finished chapter answers whether the idea works | Widen the scope at gate G2 |
 | D03 | Build models from Blender Python scripts | They run in the cloud, can be reviewed as text and are repeatable | Any FBX at the same path replaces them |
